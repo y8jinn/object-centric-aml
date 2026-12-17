@@ -4,7 +4,15 @@ Two accounts can receive transfers from the same number of senders. One regularl
 
 This repository accompanies *An Object-Centric Framework for Anti-Money Laundering: Context- and Process-Aware Account Prioritization and Investigation*. We use behavioral context to describe how transactions relate to an account’s history. We reconstruct how accounts participate in successive transfers, then use those relationships both to rank accounts and to trace investigation findings back to individual transactions.
 
-[Quick start](#quick-start) · [Reconstruction guide](docs/reproduction.md) · [Investigation protocol](docs/investigation.md) · [Statistical methods](docs/statistics.md)
+[Quick start](#quick-start) · [Ranking results](#account-prioritization) · [Investigation results](#investigation-reports) · [Reproduction guide](docs/reproduction.md)
+
+## Where to start
+
+| Goal | Start here |
+|---|---|
+| Check the paper’s tables without raw data or API calls | [Generate tables](scripts/tables.py) and [check the results](tests/check_tables.py) |
+| Trace how accounts are ranked | [Pipeline stages](scripts/stages.py), [feature definitions](docs/features.md) and [grouped evaluation](docs/cross_validation.md) |
+| See what the investigator received | [A/B/C protocol](docs/investigation.md) and [prompts and output schemas](protocol/) |
 
 ## Framework
 
@@ -17,7 +25,7 @@ This repository accompanies *An Object-Centric Framework for Anti-Money Launderi
 | 3. [Account prioritization](prioritization/) | Combines graph features with behavioral context and process features to rank accounts under a fixed review budget. |
 | 4. [Investigation](docs/investigation.md) | Links reconstructed relationships to transaction IDs and compares reports written with different levels of evidence. |
 
-## What changed at a fixed review budget?
+## Account prioritization
 
 Within HI-Small candidate groups, adding behavioral context to graph features raised average precision (AP) from 0.3470 to 0.4445 for fan-in and from 0.6865 to 0.8296 for cycles. The overall evaluation asks a second question. When all active accounts compete for the same review budget, how many accounts involved in labeled laundering transactions reach the top of the ranking?
 
@@ -31,16 +39,49 @@ The full overall model adds two eligibility indicators, 21 context features and 
 
 These retrospective comparisons use [grouped cross-validation](docs/cross_validation.md) within each observed network. Transactions can connect accounts across folds. After excluding training accounts that shared direct transfers or recorded evidence with held-out accounts, the incremental AP change from adding process features was −0.0009 on HI-Small and +0.0119 on HI-Medium. See the [sensitivity analyses](docs/statistics.md).
 
-## How did process evidence affect the reports?
+## Investigation reports
 
-An automated evaluator compared reports for the same selected HI-Small accounts. Condition C added detailed process evidence to the information in condition B, with the underlying transfers held fixed.
+For each of 48 fan-in accounts and 28 cycle accounts selected from HI-Small, GPT-5.2 generated three reports from the same underlying transfers. GPT-6.1 Sol automatically assessed all 228 reports against the case records.
 
-| Outcome | Condition B | Condition C |
-|---|---:|---:|
-| Fan-in reports with a material evidence error | 27/48 | 7/48 |
-| Valid cycle evidence items retained | 135/176 | 166/176 |
+| Condition | Information available to the investigator |
+|---|---|
+| **A · Transaction records** | Transfers, documented ownership, the focal account and the observation scope. |
+| **B · Behavioral context and baseline information** | Everything in A plus behavioral context. Fan-in reports also received a prior score, rank and seven measures of the inflow episode. Cycle reports received structural routes and normalized amounts. |
+| **C · Detailed process evidence** | Everything in B plus reconstructed executions or paths, role transitions and links to the transfers supporting each finding. |
 
-The 176 items come from 28 cycle accounts. The fan-in cases were selected using an earlier ranking target. The [protocol](docs/investigation.md) documents case selection, the information already present in B and the [original instructions and schemas](protocol/).
+| Outcome | A | B | C |
+|---|---:|---:|---:|
+| Fan-in reports with a material evidence error ↓ | 35/48 | 27/48 | **7/48** |
+| Valid cycle evidence items retained ↑ | 133/176 | 135/176 | **166/176** |
+
+**Why compare B and C?** The two conditions used the same accounts, baseline information, instructions and report format within each typology. Adding detailed process evidence was associated with 20 fewer fan-in reports containing a material error and 31 more valid cycle evidence items retained. The A-to-B comparison includes several changes, including a change in the fan-in instructions.
+
+<details>
+<summary>All six investigation outcomes by typology (Table 5)</summary>
+
+| Fan-in | A | B | C |
+|---|---:|---:|---:|
+| Reports with a material evidence error ↓ | 35/48 | 27/48 | 7/48 |
+| Reports with unsupported suspicion ↓ | 23/48 | 12/48 | 4/48 |
+| Reports with unjustified evidence exclusion ↓ | 1/48 | 4/48 | 0/48 |
+| Valid evidence items retained ↑ | 60/64 | 58/64 | 64/64 |
+| Adequate handling of counter-evidence ↑ | 19/48 | 25/48 | 42/48 |
+| Adequate follow-up actions ↑ | 19/48 | 19/48 | 30/48 |
+
+| Cycle | A | B | C |
+|---|---:|---:|---:|
+| Reports with a material evidence error ↓ | 7/28 | 7/28 | 5/27 |
+| Reports with unsupported suspicion ↓ | 0/28 | 0/28 | 0/28 |
+| Reports with unjustified evidence exclusion ↓ | 5/28 | 5/28 | 1/28 |
+| Valid evidence items retained ↑ | 133/176 | 135/176 | 166/176 |
+| Adequate handling of counter-evidence ↑ | 19/28 | 21/28 | 22/28 |
+| Adequate follow-up actions ↑ | 28/28 | 25/28 | 28/28 |
+
+Retention counts eligible evidence items. The other outcomes count assessable reports. One cycle report in C could not be assessed for material errors because a reviewer citation could not be verified.
+
+</details>
+
+The fan-in cases came from an earlier ranking experiment with a different target. These results describe the selected accounts. See [case selection and grading](docs/investigation.md) and [paired statistical analyses](docs/statistics.md).
 
 ## Quick start
 
@@ -62,7 +103,9 @@ python tests/check_tables.py
 
 Open `tables/` for Tables 1–5, Table A.1 and the LI-Small results. The table script reads stored AP and AUROC values, calculates precision and recall from counts, and aggregates anonymized paired assessments. The tests check these results against the manuscript. They train no models and make no API calls.
 
-## Reconstruct HI-Small
+<details>
+<summary>Reconstruct HI-Small from raw data</summary>
+
 
 Obtain [IBM AMLWorld](https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml). Place HI-Small_accounts.csv, HI-Small_Trans.csv and HI-Small_Patterns.txt in data/amlworld/ without reordering rows. Use a new workspace path for each dataset. The input check verifies the original file hashes. The optional records test checks a sample of 1,000 transfers.
 
@@ -83,6 +126,8 @@ python scripts/stages.py HI-Small verify --execute
 python scripts/stages.py HI-Small fit --execute
 python scripts/recompute_oof.py
 ~~~
+
+</details>
 
 ## What has been verified?
 
