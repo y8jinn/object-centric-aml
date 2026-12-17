@@ -21,6 +21,39 @@ Imagine two accounts that each receive payments from ten senders. The first coll
 
 For the second account in the example, the model can use the time between the last incoming payment and the next outgoing transfer as a ranking feature. An analyst can use the transaction IDs to verify that sequence in the ledger. Timing alone cannot establish that the same funds moved onward.
 
+## Feature Design
+
+The framework combines generic graph features with behavioral
+context and object-centric process features. Each feature group
+captures a different aspect of account activity.
+
+| Feature group | Count | What it captures |
+|---|---:|---|
+| **Graph (G)** | 860 | Transaction patterns and graph statistics aggregated separately for incoming and outgoing transfers. |
+| **Eligibility (I)** | 2 | Whether an account meets the structural criteria for fan-in or cycle analysis. |
+| **Behavioral context (C)** | 21 | How observed activity relates to historical relationships, transaction timing and amounts. |
+| **Process (P)** | 112 | How accounts interact across connected transfers, change roles and participate in recurring transaction structures. |
+
+### Behavioral context and process features
+
+| Typology | Behavioral context | Process features |
+|---|---|---|
+| **Fan-in** | **10 features** covering inflow concentration, sender novelty, relationship history and subsequent outflows. | **100 features** covering role transitions, shared transactions, ownership relationships, temporal and monetary relationships, and structural variants. |
+| **Cycle** | **11 features** covering prior trading relationships, recent activity and amount similarity along structural routes. | **12 features** covering time-ordered paths, role transitions, counterparty and ownership relationships, amount comparability and recurring path structures. |
+
+For example, behavioral context measures how quickly an account
+sends money after receiving several transfers. Process analysis
+identifies which senders had previously received funds, whether
+multiple inflows share a subsequent outflow, and whether similar
+transaction arrangements recur over time.
+
+The full model uses 970 features for fan-in candidates,
+883 for cycle candidates and 995 for overall account ranking.
+
+See the [feature definitions and aggregation rules](docs/features.md),
+[structural variant analysis](docs/variants.md) and
+[complete model input columns](config/columns.json).
+
 ## Account Prioritization
 
 We evaluated the models retrospectively on synthetic [IBM AMLWorld](https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml) data. For each dataset, we used [grouped cross-validation](docs/cross_validation.md) within its observed transaction network.
