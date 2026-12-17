@@ -84,6 +84,39 @@ python scripts/stages.py "$dataset" fit
 
 For scheduling, provision roughly 4–10 hours, 96–128 GiB RAM and 100–150 GiB free SSD for LI-Small. For HI-Medium, plan for 24–72 hours or longer, 256–320 GiB RAM and at least 250 GiB free SSD. These are planning estimates based on ledger and execution counts, historical recovery limits and sample runs. They are not measured end-to-end requirements. Allow extra scratch space for database spills. Large HI-Medium batches can exceed these estimates. The ordinary runner does not automatically replay the historical compact-memory recovery. Stop on resource or completeness failures and keep partial results separate. Never replace a failed batch with zeros or a smaller population.
 
+### HI-Medium Fan-in outbound aggregation
+
+The standard `executions` stage calls `fanin_rich` and then the ledger check and
+assembly stages. It needs no recovery manifests. The rich stage writes the joined
+anchor and outbound transfers once to a temporary Parquet snapshot under
+`$AML_WORK/scratch`. DuckDB routes each row by `hash(out_tx) % 32`. All anchors
+referring to the same physical outbound transfer therefore stay together. Empty
+partitions may have no file. The hash only routes rows.
+
+The stage drops the ledger join view before validating the snapshot. It compares
+each account and anchor's outbound IDs, including multiplicities, against the
+execution witnesses. It checks direction, distinct endpoints and a delay of
+1–1,440 minutes inclusive. The temporary anchor partitions used for these checks
+are independent of the 32 outbound partitions. Missing or duplicate references,
+invalid links and count mismatches stop the run. Only after validation does the
+stage aggregate the same snapshot by account and physical outbound TX. It checks
+the total reference count before computing account summaries. An outbound TX
+shared by multiple anchors remains one outbound group. The account key stays
+outside the 82 feature columns.
+
+The HI-Medium rich stage uses four DuckDB threads, a 160 GB DuckDB memory limit
+and a 32 GB limit for DuckDB spill files. Snapshot and validation Parquet files
+use additional disk space outside the spill limit. Within the full-run SSD
+budget above, keep at least 64 GiB free on the workspace volume before starting
+this stage. This is a planning allowance, not a guaranteed peak. Run one large
+stage at a time. A low-memory audit previously lost rows during a ledger join.
+Do not bypass the witness comparison or treat missing rows as zeros. If the
+stage stops, check free space, memory and source coverage before retrying in a
+fresh workspace. Keep partial outputs separate.
+
+Run `python tests/rich_integrity.py` for a synthetic check of single evaluation,
+shared outbound IDs, partitioned versus unsplit aggregation and invalid inputs.
+
 ### Verification limits
 
 The release was checked without training. The clean-environment raw test selects 1,000 September 2 rows and renumbers sample lines locally. Sample IDs are temporary. It checks projection, graph fields and Snap ML setup. The following larger checks were separate from the clean test. HI-Small checks reused the archived graph, transaction truth projection, GFP and fan-in context. Regenerated memberships, targets and folds matched for all three tasks. All 23 cycle additions and seven fan-in episode measures matched exactly. A 100-account fan-in test used a trimmed test roster and retained the SQL formulas. Five of 10,000 values differed before float32 conversion and all matched afterwards. The full matrix test used archived fan-in process values. Saved-model inference matched all overall and fan-in arms and the final Cycle arm. The original weights and intermediate fixtures are excluded. The [local variant replay](variants.md) additionally checks selected accounts across all three datasets. Full raw-to-model runs remain unverified. Large graphs may exhaust memory or time budgets. HI-Medium historically needed exceptional recurrence and memory recovery. Inspect failed batches and stop on any unresolved coverage check. Historical recovery tools can refer to specific interrupted jobs and are outside the normal route.

@@ -23,3 +23,22 @@ The ordered names in config/columns.json are the model interface. G_A and G_A_P 
 ## Fan-in denominators
 
 FI_T04 divides the selected episode's distinct sender count by the number of distinct non-self senders over the account's full target-period inflow history. FI_A01 divides selected native receipts by target-period native receipts over the same non-self scope. Mixed receiving currencies or a nonpositive total make the latter undefined. The owner compression measure is one minus the number of documented owners divided by distinct sending accounts. The shared outbound fraction uses distinct physical outflows in the eligible union as its denominator. An empty complete follow-up yields count zero and no defined fraction. The three relay fractions use episode anchors as their denominator.
+
+## Fan-in account and transaction integrity
+
+The intermediate `EXTRA_FEATURES_82.parquet` stores `account_id` followed by the 82 columns in
+[`rich_columns.json`](../config/rich_columns.json). The account identifier is a join key.
+The assembler checks the roster against each block, rejects missing, repeated or unexpected
+accounts, and selects the 7 episode measures, 11 summaries and 82 execution features in
+model order. Regenerate legacy unkeyed blocks from their witnesses in a fresh workspace.
+Sorting an unkeyed file cannot establish the identity of an individual row.
+
+For each anchor, the validator compares the sorted list of physical outbound transaction
+IDs in the execution witness with the list obtained after ledger and ownership joins.
+The focal account must receive the anchor and send the outbound transfer 1–1,440 minutes
+later. Both transfers must be non-self. A shared outbound transfer may occur once for each
+of several anchors. Partitions bound temporary storage per comparison and preserve all
+transaction IDs. Allow scratch space for both sets of keys and DuckDB spill files.
+
+Run `python tests/rich_integrity.py` for offline checks of shuffled rows, invalid keys,
+shared outbound transfers, empty lists and corrupted relationships.

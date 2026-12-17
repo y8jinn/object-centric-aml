@@ -52,7 +52,7 @@ if stage=='cycle_search':
  text=text.replace('timeout=1800','timeout=14400')
  used['cycle_search_wall_clock_timeout']={'replacement':'14400 seconds (original LI 1800); per-root limits unchanged','occurrences':1}
 if stage in ('fanin_v2','fanin_rich','fanin_rich_stream','fanin_rich_unique','fanin_assemble'):
- old="for d in sorted((E/'batches').iterdir()):"
+ old="for d in sorted((E / 'batches').iterdir()):"
  new="for d in sorted((E/'batches').iterdir(), key=lambda p: int(p.name.split('_')[0])):"
  assert text.count(old)==1
  text=text.replace(old,new)
@@ -67,14 +67,26 @@ if stage in ('fanin_v2','fanin_rich','fanin_rich_stream','fanin_rich_unique'):
   assert not overlay.exists()
   runpy.run_path(str(O/'prepare_empty_witness_overlays.py'))['prepare']()
  assert json.loads((overlay/'MANIFEST.json').read_text())['status']=='PASS'
- old='batches,anchors,unresolved=all_batches();ro=roster();src='
- new="batches,anchors,unresolved=all_batches();batches=[(O/'19_empty_witness_overlays'/p.name) if (O/'19_empty_witness_overlays'/p.name).is_dir() else p for p in batches];ro=roster();src="
+ old = '    ro = roster()'
+ new = (
+     "    batches = [overlay / p.name if (overlay / p.name).is_dir() else p for p in batches]\n"
+     "    ro = roster()"
+ )
+ new = "    overlay = O / '19_empty_witness_overlays'\n" + new
  assert text.count(old)==2
  text=text.replace(old,new)
  used['typed_zero_row_witness_views']={'replacement':'preserve original hashes; use typed empty Parquet only for zero-row zero-column witnesses','overlay_manifest_sha256':sha(overlay/'MANIFEST.json')}
+if stage == 'fanin_rich':
+    # The standard run validates the snapshot itself, without recovery manifests.
+    old = """s = s.replace("memory_limit='4GB'", "memory_limit='48GB'")"""
+    new = """s = replace(s, "memory_limit='4GB'", "memory_limit='160GB'")
+    s = replace(s, "CREATE TEMP TABLE links AS WITH z AS", "CREATE TEMP VIEW links AS WITH z AS")"""
+    assert text.count(old) == 1
+    text = text.replace(old, new)
+    used['outbound_snapshot'] = {'partitions': 32, 'key': 'out_tx', 'memory_limit': '160GB'}
 if stage in ('fanin_rich_stream','fanin_rich_unique'):
  test=O/'RICH_LINKS_VIEW_TEST.json';assert json.loads(test.read_text())['status']=='PASS'
- old='s=s.replace("memory_limit=\'4GB\'","memory_limit=\'48GB\'");'
+ old = '''s = s.replace("memory_limit='4GB'", "memory_limit='48GB'")'''
  if stage=='fanin_rich_unique':
   un=O/'OUTBOUND_UNIQUENESS_VALIDATION.json';ut=O/'RICH_UNIQUE_ANCHOR_COUNT_TEST.json';assert json.loads(un.read_text())['status']==json.loads(ut.read_text())['status']=='PASS'
   new='s=s.replace("memory_limit=\'4GB\'","memory_limit=\'160GB\'");s=replace(s,"CREATE TEMP TABLE links AS WITH z AS","CREATE TEMP VIEW links AS WITH z AS");s=replace(s,"count(DISTINCT anchor_txid) anchors","count(*) anchors");'
@@ -83,15 +95,20 @@ if stage in ('fanin_rich_stream','fanin_rich_unique'):
  assert text.count(old)==1
  text=text.replace(old,new)
  used['stream_exact_links']={'replacement':'same links SELECT as view rather than materialized table; unchanged feature formulas','test_sha256':sha(test)}
-if stage=='fanin_assemble' and (O/'RICH_UNIQUE_RECOVERY_READY.json').exists():
- old='555 DuckDB memory 48GB after initial 4GB disk exhaustion'
- new='555 streaming links with verified unique anchor references and DuckDB 160GB; same feature equations'
+if stage == 'fanin_assemble' and (O/'adapter_manifest/fanin_rich.json').exists():
+    old = 'DuckDB memory 48GB'
+    assert text.count(old) == 1
+    text = text.replace(old, '32 verified outbound TX partitions, DuckDB memory 160GB')
+    used['outbound_snapshot'] = {'partitions': 32, 'key': 'out_tx'}
+elif stage=='fanin_assemble' and (O/'RICH_UNIQUE_RECOVERY_READY.json').exists():
+ old='DuckDB memory 48GB'
+ new='Streaming links with verified unique anchor references and DuckDB 160GB; same feature equations'
  assert text.count(old)==1
  text=text.replace(old,new)
  used['unique_provenance']={'replacement':new,'recovery_manifest_sha256':sha(O/'RICH_UNIQUE_RECOVERY_READY.json')}
 elif stage=='fanin_assemble' and (O/'RICH_STREAM_RECOVERY_READY.json').exists():
- old='555 DuckDB memory 48GB after initial 4GB disk exhaustion'
- new='555 streaming links view with DuckDB memory 96GB after disk guard; same feature equations'
+ old='DuckDB memory 48GB'
+ new='Streaming links view with DuckDB memory 96GB after disk guard; same feature equations'
  assert text.count(old)==1
  text=text.replace(old,new)
  used['stream_provenance']={'replacement':new,'recovery_manifest_sha256':sha(O/'RICH_STREAM_RECOVERY_READY.json')}

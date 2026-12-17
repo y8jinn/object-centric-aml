@@ -35,6 +35,7 @@
   "phase3_account_prioritization/ocpm_nullsafe_fi_worker.py": "src/ocpm_nullsafe_fi_worker.py",
   "phase3_account_prioritization/ocpm_nullsafe_scope_worker.py": "src/ocpm_nullsafe_scope_worker.py",
   "phase3_account_prioritization/ocpm_labelblind_eda.py": "src/ocpm_labelblind_eda.py",
+  "phase3_account_prioritization/rich_integrity.py": "src/rich_integrity.py",
   "phase3_account_prioritization/build_ocpm_rich_features.py": "src/build_ocpm_rich_features.py",
   "phase3_account_prioritization/cycle_generalized_context.py": "src/cycle_generalized_context.py",
   "phase3_account_prioritization/test_amlworld_cycle_generalized_context.py": "src/test_amlworld_cycle_generalized_context.py",

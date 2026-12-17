@@ -163,6 +163,7 @@ python scripts/workspace.py
 python tests/portable.py
 python tests/smoke.py
 python tests/variants.py
+python tests/rich_integrity.py
 ```
 
 </details>
