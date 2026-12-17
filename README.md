@@ -25,9 +25,30 @@ This repository accompanies *An Object-Centric Framework for Anti-Money Launderi
 | 3. [Account prioritization](prioritization/) | Combines graph features with behavioral context and process features to rank accounts under a fixed review budget. |
 | 4. [Investigation](docs/investigation.md) | Links reconstructed relationships to transaction IDs and compares reports written with different levels of evidence. |
 
-## Account prioritization
+### Account Prioritization
 
-Within HI-Small candidate groups, adding behavioral context to graph features raised average precision (AP) from 0.3470 to 0.4445 for fan-in and from 0.6865 to 0.8296 for cycles. The overall evaluation asks a second question. When all active accounts compete for the same review budget, how many accounts involved in labeled laundering transactions reach the top of the ranking?
+We evaluated the incremental contributions of behavioral context
+and process features both within structural candidate groups and
+across all active accounts.
+
+**Typology-specific ranking (Average Precision)**
+
+| Dataset | Typology | Graph | + Context | + Process |
+|---|---|---:|---:|---:|
+| HI-Small | Fan-in | 0.3470 | 0.4445 | **0.4551** |
+| HI-Small | Cycle | 0.6865 | 0.8296 | **0.8387** |
+| HI-Medium | Fan-in | 0.4960 | 0.6460 | **0.6731** |
+| HI-Medium | Cycle | 0.7707 | 0.8058 | **0.8393** |
+
+Behavioral context produced the largest observed AP gains within
+both candidate groups. Adding process features further increased
+AP across all four comparisons.
+
+**Overall account ranking under a fixed review budget**
+
+Across all active accounts, process features contributed the
+largest increase in the number of laundering-involved accounts
+identified within the top 5% on both HI-Small and HI-Medium.
 
 | AMLWorld dataset | Accounts reviewed | Graph AP | Full AP | Positives with graph features | Positives with full model | Gain |
 |---|---:|---:|---:|---:|---:|---:|
