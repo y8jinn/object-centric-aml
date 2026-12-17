@@ -23,7 +23,7 @@ This repository accompanies *An Object-Centric Framework for Anti-Money Launderi
 | 1. [Data preparation](phase_one/) | Records each transfer once and links the sender, receiver and documented account holders in OCEL 2.0. |
 | 2. [Graph construction](phase_two/) | Identifies accounts that meet the structural criteria for fan-in or cycle analysis. |
 | 3. [Account prioritization](prioritization/) | Combines graph features with behavioral context and process features to rank accounts under a fixed review budget. |
-| 4. [Investigation](docs/investigation.md) | Links reconstructed relationships to transaction IDs and compares reports written with different levels of evidence. |
+| 4. [Process-Aware Investigation](investigation/) | Provides transaction-linked process evidence for LLM-assisted investigation and evaluates report quality. |
 
 ### Account Prioritization
 
