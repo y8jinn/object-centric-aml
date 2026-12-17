@@ -1,0 +1,20 @@
+{
+  "status": "frozen_before_amlworld_first_paired_training",
+  "candidate_source": "outputs/amlworld_phase3_first_paired_v1/candidates.parquet; fan_in rows only",
+  "observation_start_inclusive": "2022-09-02 00:00:00",
+  "observation_end_exclusive": "2022-09-18 16:19:00",
+  "relationship_history_start_inclusive": "2022-09-01 00:00:00",
+  "time_unit": "original integer minute; no day/hour floor",
+  "episode_window_minutes": [360, 720, 1440],
+  "post_outflow_window_minutes": 720,
+  "episode_interval": "inclusive [start_minute, start_minute + window_minutes] as in Stage050/073; every transaction at a minute is included together",
+  "post_outflow_interval": "strictly after episode_end_minute through episode_end_minute + 720 inclusive; if observation ends first and no outflow is seen, FI_F02/FI_F03 are missing",
+  "same_minute_rule": "TX ID is an evidence key only; 050 evaluates unique start minutes, 073 evaluates after full end-minute bundles; no partial same-minute episode",
+  "episode_priority": "distinct sender count, transaction count, sum(Amount Received / frozen September-1 receiving-currency median), then original time/span/window ties",
+  "tie_amount_interpretation": "relative currency typicality, not FX conversion",
+  "fi_a01": "if every target-window nonself incoming transaction has one receiving currency and total native received amount >0: native amount in selected 050 episode / total native incoming amount; mixed currency -> NaN with mixed_currency; zero denominator -> NaN with zero_total_received",
+  "context_columns_source": "config/context_names.json representations.fan_in_added",
+  "diagnostic_flags_are_model_features": false,
+  "labels_or_patterns_used_in_feature_calculation": false,
+  "gfp_policy_modified": false
+}

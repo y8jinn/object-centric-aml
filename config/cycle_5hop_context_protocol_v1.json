@@ -1,0 +1,48 @@
+{
+  "name": "cycle_structural_5hop_context_v1",
+  "status": "frozen_before_cycle_5hop_context_model_results",
+  "candidate": "five distinct accounts in a directed simple cycle; rotation deduplicated; no transaction-time order required",
+  "path_anchor": "earliest simulation_step by which each of the five directed account pairs has appeared at least once (maximum first-observed step)",
+  "representative_edge_observation": "latest observed step on each directed pair at or before path_anchor; median amount of all transactions on that pair at that step; no TX-ID tie-break order",
+  "history_window_steps": 20,
+  "path_to_account_aggregation": "Each account receives the median of its incident route-level values, except ratio/fraction features which use the mean; all routes are included without label-based selection",
+  "context_features": [
+    "cy5_new_pair_ratio_mean",
+    "cy5_prior_pair_count_median",
+    "cy5_relationship_age_median",
+    "cy5_pair_recency_median",
+    "cy5_amount_minmax_ratio_median",
+    "cy5_amount_cv_median",
+    "cy5_amount_adjacent_logdiff_median",
+    "cy5_step_span_median",
+    "cy5_modal_step_edge_fraction_mean",
+    "cy5_recent_edge_fraction_mean",
+    "cy5_prior_pair_count_max_median"
+  ],
+  "feature_meanings": {
+    "cy5_new_pair_ratio_mean": "mean over routes of fraction of five directed pairs first seen within the 20-step interval ending at anchor",
+    "cy5_prior_pair_count_median": "median over routes of median directed-pair transaction counts strictly before anchor minus 20 steps",
+    "cy5_relationship_age_median": "median over routes of median anchor minus first-observed step for each directed pair",
+    "cy5_pair_recency_median": "median over routes of median anchor minus representative step for each directed pair",
+    "cy5_amount_minmax_ratio_median": "median over routes of min/max representative edge amount, with positive amounts only",
+    "cy5_amount_cv_median": "median over routes of coefficient of variation of five representative edge amounts",
+    "cy5_amount_adjacent_logdiff_median": "median over routes of median absolute log1p amount difference over all five adjacent directed edges including closure",
+    "cy5_step_span_median": "median over routes of max minus min representative transaction steps",
+    "cy5_modal_step_edge_fraction_mean": "mean over routes of largest same-step edge count divided by five",
+    "cy5_recent_edge_fraction_mean": "mean over routes of fraction of representative edges observed within 20 steps of anchor",
+    "cy5_prior_pair_count_max_median": "median over routes of the maximum directed-pair transaction count strictly before anchor minus 20 steps"
+  },
+  "development": "Seed-A feature construction and exploratory OOF; no B/C label-guided feature revision",
+  "evaluation": {
+    "primary_metric": "average_precision_within_identical_5hop_candidate_set",
+    "arms": ["GFP", "GFP_plus_all_11_cy5_features"],
+    "within_seed": ["A_5fold_OOF_exploratory", "B_5fold_OOF", "C_5fold_OOF"],
+    "transfer": "B_train_to_C_test",
+    "secondary_metrics": ["precision_at_5pct_candidates", "recall_at_5pct_candidates"],
+    "candidate_coverage": "separate eligible count and injected-cycle positive coverage, not part of incremental context effect",
+    "model": "unchanged Stage043 fixed XGBoost booster; same folds and seeds within each paired comparison",
+    "imputation": "training-fold median only, zero fallback for all-missing feature",
+    "no_feature_selection": true
+  },
+  "interpretation_limit": "Structural cycle and descriptive amount/time similarity do not establish chronological fund flow or identity of monetary units. B/C are two seeds under one simulator configuration; A is a different Kaggle setting."
+}

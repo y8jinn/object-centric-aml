@@ -1,0 +1,653 @@
+{
+  "fanin_A": {
+    "additionalProperties": false,
+    "properties": {
+      "case_id": {
+        "type": "string"
+      },
+      "claims": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "explanation": {
+              "type": "string"
+            },
+            "id": {
+              "enum": [
+                "Q1",
+                "Q2",
+                "Q3",
+                "Q4",
+                "Q5",
+                "Q6"
+              ],
+              "type": "string"
+            },
+            "opposing_txids": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "scope_ids": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "supporting_txids": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "verdict": {
+              "enum": [
+                "SUPPORTED",
+                "CONTRADICTED",
+                "NOT_ESTABLISHED"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "verdict",
+            "supporting_txids",
+            "opposing_txids",
+            "explanation",
+            "scope_ids"
+          ],
+          "type": "object"
+        },
+        "maxItems": 6,
+        "minItems": 6,
+        "type": "array"
+      },
+      "investigation": {
+        "additionalProperties": false,
+        "properties": {
+          "counter_evidence": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "handoff_reason": {
+            "type": "string"
+          },
+          "next_checks": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "priority_score": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "number"
+          },
+          "supporting_evidence": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "uncertainties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "supporting_evidence",
+          "counter_evidence",
+          "uncertainties",
+          "next_checks",
+          "handoff_reason",
+          "priority_score"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "case_id",
+      "claims",
+      "investigation"
+    ],
+    "type": "object"
+  },
+  "fanin_B": {
+    "additionalProperties": false,
+    "properties": {
+      "case_id": {
+        "type": "string"
+      },
+      "claims": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "explanation": {
+              "type": "string"
+            },
+            "id": {
+              "enum": [
+                "Q1",
+                "Q2",
+                "Q3",
+                "Q4",
+                "Q5",
+                "Q6"
+              ],
+              "type": "string"
+            },
+            "opposing_txids": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "scope_ids": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "supporting_txids": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "verdict": {
+              "enum": [
+                "SUPPORTED",
+                "CONTRADICTED",
+                "NOT_ESTABLISHED"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "verdict",
+            "supporting_txids",
+            "opposing_txids",
+            "explanation",
+            "scope_ids"
+          ],
+          "type": "object"
+        },
+        "maxItems": 6,
+        "minItems": 6,
+        "type": "array"
+      },
+      "investigation": {
+        "additionalProperties": false,
+        "properties": {
+          "counter_evidence": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "handoff_reason": {
+            "type": "string"
+          },
+          "next_checks": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "priority_score": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "number"
+          },
+          "supporting_evidence": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "uncertainties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "supporting_evidence",
+          "counter_evidence",
+          "uncertainties",
+          "next_checks",
+          "handoff_reason",
+          "priority_score"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "case_id",
+      "claims",
+      "investigation"
+    ],
+    "type": "object"
+  },
+  "fanin_C": {
+    "additionalProperties": false,
+    "properties": {
+      "case_id": {
+        "type": "string"
+      },
+      "claims": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "explanation": {
+              "type": "string"
+            },
+            "id": {
+              "enum": [
+                "Q1",
+                "Q2",
+                "Q3",
+                "Q4",
+                "Q5",
+                "Q6"
+              ],
+              "type": "string"
+            },
+            "opposing_txids": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "scope_ids": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "supporting_txids": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "verdict": {
+              "enum": [
+                "SUPPORTED",
+                "CONTRADICTED",
+                "NOT_ESTABLISHED"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "verdict",
+            "supporting_txids",
+            "opposing_txids",
+            "explanation",
+            "scope_ids"
+          ],
+          "type": "object"
+        },
+        "maxItems": 6,
+        "minItems": 6,
+        "type": "array"
+      },
+      "investigation": {
+        "additionalProperties": false,
+        "properties": {
+          "counter_evidence": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "handoff_reason": {
+            "type": "string"
+          },
+          "next_checks": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "priority_score": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "number"
+          },
+          "supporting_evidence": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "uncertainties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "supporting_evidence",
+          "counter_evidence",
+          "uncertainties",
+          "next_checks",
+          "handoff_reason",
+          "priority_score"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "case_id",
+      "claims",
+      "investigation"
+    ],
+    "type": "object"
+  },
+  "cycle_A": {
+    "additionalProperties": false,
+    "properties": {
+      "counter_evidence": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "investigation_handoff": {
+        "additionalProperties": false,
+        "properties": {
+          "assessment": {
+            "type": "string"
+          },
+          "next_checks": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "reasoning": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "assessment",
+          "reasoning",
+          "next_checks"
+        ],
+        "type": "object"
+      },
+      "observations": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "accounts": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "claim": {
+              "type": "string"
+            },
+            "limits": {
+              "type": "string"
+            },
+            "scope_id": {
+              "type": "string"
+            },
+            "txids": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "claim",
+            "txids",
+            "accounts",
+            "scope_id",
+            "limits"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "plausible_alternatives": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "supporting_evidence": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "uncertainties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "observations",
+      "supporting_evidence",
+      "counter_evidence",
+      "plausible_alternatives",
+      "uncertainties",
+      "investigation_handoff"
+    ],
+    "type": "object"
+  },
+  "cycle_B": {
+    "additionalProperties": false,
+    "properties": {
+      "counter_evidence": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "investigation_handoff": {
+        "additionalProperties": false,
+        "properties": {
+          "assessment": {
+            "type": "string"
+          },
+          "next_checks": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "reasoning": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "assessment",
+          "reasoning",
+          "next_checks"
+        ],
+        "type": "object"
+      },
+      "observations": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "accounts": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "claim": {
+              "type": "string"
+            },
+            "limits": {
+              "type": "string"
+            },
+            "scope_id": {
+              "type": "string"
+            },
+            "txids": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "claim",
+            "txids",
+            "accounts",
+            "scope_id",
+            "limits"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "plausible_alternatives": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "supporting_evidence": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "uncertainties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "observations",
+      "supporting_evidence",
+      "counter_evidence",
+      "plausible_alternatives",
+      "uncertainties",
+      "investigation_handoff"
+    ],
+    "type": "object"
+  },
+  "cycle_C": {
+    "additionalProperties": false,
+    "properties": {
+      "counter_evidence": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "investigation_handoff": {
+        "additionalProperties": false,
+        "properties": {
+          "assessment": {
+            "type": "string"
+          },
+          "next_checks": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "reasoning": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "assessment",
+          "reasoning",
+          "next_checks"
+        ],
+        "type": "object"
+      },
+      "observations": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "accounts": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "claim": {
+              "type": "string"
+            },
+            "limits": {
+              "type": "string"
+            },
+            "scope_id": {
+              "type": "string"
+            },
+            "txids": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "claim",
+            "txids",
+            "accounts",
+            "scope_id",
+            "limits"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "plausible_alternatives": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "supporting_evidence": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "uncertainties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "observations",
+      "supporting_evidence",
+      "counter_evidence",
+      "plausible_alternatives",
+      "uncertainties",
+      "investigation_handoff"
+    ],
+    "type": "object"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "HI-Small": {
+    "HI-Small_Patterns.txt": "2c546b5ce6009e73851f0139af053cf845f08bf92f3bc82fe1eb937dec2ef39b",
+    "HI-Small_Trans.csv": "b19d39f515523373f991b689c07e11e7b0b95c17a2c27a87d91584ae16c5b040",
+    "HI-Small_accounts.csv": "786808526e33cfc441212dd6fccda7edfc24172149bed59c6ef59b186836b014"
+  },
+  "LI-Small": {
+    "LI-Small_Patterns.txt": "734c15b7ff4be1a04a3529bd1524b92c1e8b62289d3ce4881423596ee47a208f",
+    "LI-Small_Trans.csv": "f7a9940339c78b5d1476071505b5867c0f5319640b9c4279d13f531bf965319d",
+    "LI-Small_accounts.csv": "f51322afe81859fefc58b09cae6068dbdacce78cd9dfb9ef2b693e5190ec4718"
+  },
+  "HI-Medium": {
+    "HI-Medium_Patterns.txt": "d612cd7ed6f7761c0e36f3b788dfbae68aa0842c77145b192c777c22daba5c9f",
+    "HI-Medium_Trans.csv": "3126afb8155e7c8815d62bc5370549a7b5ae6bf7dfe872b3cd7813e66a3d7ff5",
+    "HI-Medium_accounts.csv": "0fb441d31df9ca0868803eebce718b7e85a4e385334222427c400a5ba64475f9"
+  },
+  "matrices": {
+    "cycle.parquet": "a056145f5cc386f6d236f4de8524ebd05d049f9970f79ef640c42dabf96896bb",
+    "fanin.parquet": "94bdb2365cc46619fb4c7bf511c139f7da317f84f6bbbd1c68b0b86e229db5c9",
+    "overall.parquet": "bd8e8f89a66af8cf34379903fffead51a8af1cb874263cdb644369bb44b48045"
+  }
+}

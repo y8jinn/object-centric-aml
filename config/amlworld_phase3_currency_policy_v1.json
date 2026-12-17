@@ -1,0 +1,76 @@
+{
+  "status": "predeclared AMLworld Phase 3 amount policy; no labels used",
+  "calibration_start_inclusive": "2022-09-01 00:00",
+  "calibration_end_exclusive": "2022-09-02 00:00",
+  "calibration_from": "Amount Received and Receiving Currency only",
+  "calibration_source_sha256": "beb9a6f554abda8b02d512338cfd491093191e81642b6a90327e48bcb99de18e",
+  "medians": {
+    "Australian Dollar": {
+      "n": 30016,
+      "median_received": 2032.475
+    },
+    "Bitcoin": {
+      "n": 31738,
+      "median_received": 0.1034635
+    },
+    "Brazil Real": {
+      "n": 15535,
+      "median_received": 7527.26
+    },
+    "Canadian Dollar": {
+      "n": 30462,
+      "median_received": 1739.795
+    },
+    "Euro": {
+      "n": 258365,
+      "median_received": 1126.04
+    },
+    "Mexican Peso": {
+      "n": 24790,
+      "median_received": 26678.145
+    },
+    "Ruble": {
+      "n": 34336,
+      "median_received": 98813.95000000001
+    },
+    "Rupee": {
+      "n": 42422,
+      "median_received": 94141.295
+    },
+    "Saudi Riyal": {
+      "n": 19078,
+      "median_received": 4680.295
+    },
+    "Shekel": {
+      "n": 42849,
+      "median_received": 4721.05
+    },
+    "Swiss Franc": {
+      "n": 52135,
+      "median_received": 1243.42
+    },
+    "UK Pound": {
+      "n": 38720,
+      "median_received": 1023.9649999999999
+    },
+    "US Dollar": {
+      "n": 413903,
+      "median_received": 1350.56
+    },
+    "Yen": {
+      "n": 34690,
+      "median_received": 138752.47999999998
+    },
+    "Yuan": {
+      "n": 45882,
+      "median_received": 9249.41
+    }
+  },
+  "shared_transaction_transform": "log1p(Amount Received / median_received[Receiving Currency])",
+  "gfp_input_column_4": "shared_transaction_transform",
+  "context_amount_rule": "Use the same transformed transaction amount for cross-currency descriptive statistics; raw amounts may be aggregated or divided only within the same currency. Mark cross-currency amount-retention/flow ratios missing with a currency-mismatch indicator. Never sum native amounts across currencies.",
+  "model_feature_rule": "GFP and GFP+Context use exactly the same GFP transaction features and normalized amount column; raw native amount and currency stay in the mapping for audit, not as unlabeled mixed-currency numeric model features.",
+  "evaluation_earliest_timestamp": "2022-09-02 00:00",
+  "unseen_currency_policy": "fail before feature extraction; no label-based fallback",
+  "meaning_limit": "Dimensionless typicality relative to that currency, not FX conversion or value preservation."
+}

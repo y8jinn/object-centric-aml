@@ -1,0 +1,8 @@
+{
+ "workspace":"work",
+ "data":"data/amlworld",
+ "tables":"tables",
+ "base_seed":20260807,
+ "generation":["gpt-5.2-2025-12-11","medium",8192],
+ "evaluation":["gpt-6.1-sol","high",16384]
+}

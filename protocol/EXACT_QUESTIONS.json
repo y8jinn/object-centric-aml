@@ -1,0 +1,29 @@
+{
+  "fanin": [
+    {
+      "claim": "Within the provided selected execution evidence, at least one sender has a prior receipt followed by a transfer to the focal account within 24 hours.",
+      "id": "Q1"
+    },
+    {
+      "claim": "Within the observed 24-hour candidate relationships, at least one physical focal outbound is referenced by two or more distinct inbound anchors.",
+      "id": "Q2"
+    },
+    {
+      "claim": "Among the observed anchor sender Accounts, at least two distinct Accounts have the same documented owner Entity.",
+      "id": "Q3"
+    },
+    {
+      "claim": "The ledger timing and matching Account endpoints alone prove that these are the same funds passing through the accounts.",
+      "id": "Q4"
+    },
+    {
+      "claim": "The existing bounded execution evidence contains a repeated exact structure across eligible disjoint observed groups.",
+      "id": "Q5"
+    },
+    {
+      "claim": "At least one direct focal transaction has different payment and receipt currencies.",
+      "id": "Q6"
+    }
+  ],
+  "cycle": null
+}

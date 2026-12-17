@@ -1,0 +1,43 @@
+{
+  "HI-Medium": {
+    "overall": {
+      "n": 1671263,
+      "positive": 40528,
+      "K": 83563
+    },
+    "fanin": {
+      "n": 330652,
+      "positive": 274,
+      "K": 16533
+    },
+    "cycle": {
+      "n": 7728,
+      "positive": 209,
+      "K": 386
+    }
+  },
+  "HI-Small": {
+    "overall": {
+      "n": 396218,
+      "positive": 5943,
+      "K": 19810
+    },
+    "fanin": {
+      "n": 60659,
+      "positive": 31,
+      "K": 3033
+    },
+    "cycle": {
+      "n": 565,
+      "positive": 40,
+      "K": 28
+    }
+  },
+  "LI-Small": {
+    "overall": {
+      "n": 540566,
+      "positive": 4864,
+      "K": 27028
+    }
+  }
+}

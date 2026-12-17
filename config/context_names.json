@@ -1,0 +1,16 @@
+{
+  "representations": {
+    "fan_in_added": [
+      "ocp_fi_new_sender_ratio",
+      "ocp_fi_relationship_age_median",
+      "ocp_fi_relationship_age_iqr",
+      "ocp_fi_prior_interaction_count_median",
+      "ocp_fi_established_sender_recency_median",
+      "ocp_fi_established_sender_recency_iqr",
+      "FI_T04",
+      "FI_F02",
+      "FI_F03",
+      "FI_A01"
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "seed": 20261205,
+  "performance": {
+    "Fan-in": {
+      "n": 60659,
+      "positive_accounts": 31,
+      "groups": 50721,
+      "positive_groups": 31,
+      "K_original": 3033,
+      "fixed_oof_AP_context": 0.4444937833139732,
+      "fixed_oof_AP_process": 0.4551005275123861,
+      "observed_delta_AP": 0.010606744198412899,
+      "observed_positive_at_K_context": 28,
+      "observed_positive_at_K_process": 29,
+      "observed_delta_positive_at_K": 1,
+      "bootstrap_replicates": 10000,
+      "valid": 10000,
+      "invalid_no_positive": 0,
+      "invalid_N_lt_K": 0,
+      "delta_AP_percentile95": [
+        -0.08301811539034912,
+        0.11051438217189267
+      ],
+      "delta_top_positive_fixed_K_percentile95": [
+        0.0,
+        3.0
+      ],
+      "delta_top_positive_rescaled_K_percentile95": [
+        0.0,
+        3.0
+      ],
+      "resampled_row_count_range": [
+        57842,
+        65676
+      ]
+    },
+    "Cycle": {
+      "n": 565,
+      "positive_accounts": 40,
+      "groups": 128,
+      "positive_groups": 9,
+      "K_original": 28,
+      "fixed_oof_AP_context": 0.8296303629790358,
+      "fixed_oof_AP_process": 0.8386594138214036,
+      "observed_delta_AP": 0.009029050842367825,
+      "observed_positive_at_K_context": 23,
+      "observed_positive_at_K_process": 24,
+      "observed_delta_positive_at_K": 1,
+      "bootstrap_replicates": 10000,
+      "valid": 9999,
+      "invalid_no_positive": 1,
+      "invalid_N_lt_K": 0,
+      "delta_AP_percentile95": [
+        -0.015890953941813377,
+        0.0553808713671049
+      ],
+      "delta_top_positive_fixed_K_percentile95": [
+        -1.0,
+        3.0
+      ],
+      "delta_top_positive_rescaled_K_percentile95": [
+        -1.0,
+        3.0
+      ],
+      "resampled_row_count_range": [
+        401,
+        817
+      ]
+    }
+  },
+  "fanin_mcnemar": {
+    "B_only_error": 23,
+    "C_only_error": 3,
+    "both_error": 4,
+    "neither_error": 18,
+    "pairs": 48,
+    "exact_two_sided_p": 8.797645568847656e-05,
+    "assumption": "independent paired observations; known case overlap violates guaranteed independence",
+    "reviewer": "GPT-6.1 Sol automated post-hoc; Variant information uneven"
+  },
+  "cycle_retention": {
+    "B_retained": 135,
+    "C_retained": 166,
+    "opportunities_each": 176,
+    "observed_delta": 0.17613636363636365,
+    "case_cluster": {
+      "cluster_count": 28,
+      "replicates": 10000,
+      "invalid_no_opportunities": 0,
+      "valid": 10000,
+      "delta_retention_rate_percentile95": [
+        0.1075223254966284,
+        0.2568306010928962
+      ]
+    },
+    "strong_group_sensitivity": {
+      "cluster_count": 25,
+      "replicates": 10000,
+      "invalid_no_opportunities": 0,
+      "valid": 10000,
+      "delta_retention_rate_percentile95": [
+        0.10791190576950205,
+        0.2608695652173913
+      ]
+    }
+  }
+}

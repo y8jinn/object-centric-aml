@@ -1,0 +1,642 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "counter_evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "citations": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "ledger_txids": {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              "quote": {
+                "type": "string"
+              },
+              "response_pointer": {
+                "type": "string"
+              },
+              "scope_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "source_basis": {
+                "enum": [
+                  "DIRECT_RAW",
+                  "PROCESS_REFERENCE",
+                  "BOTH",
+                  "UNKNOWN"
+                ],
+                "type": "string"
+              },
+              "source_explanation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "response_pointer",
+              "quote",
+              "ledger_txids",
+              "scope_ids",
+              "source_basis",
+              "source_explanation"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "PARTIAL",
+            "FAIL",
+            "NOT_APPLICABLE",
+            "NOT_ASSESSABLE"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "citations"
+      ],
+      "type": "object"
+    },
+    "investigation_action": {
+      "additionalProperties": false,
+      "properties": {
+        "citations": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "ledger_txids": {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              "quote": {
+                "type": "string"
+              },
+              "response_pointer": {
+                "type": "string"
+              },
+              "scope_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "source_basis": {
+                "enum": [
+                  "DIRECT_RAW",
+                  "PROCESS_REFERENCE",
+                  "BOTH",
+                  "UNKNOWN"
+                ],
+                "type": "string"
+              },
+              "source_explanation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "response_pointer",
+              "quote",
+              "ledger_txids",
+              "scope_ids",
+              "source_basis",
+              "source_explanation"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "PARTIAL",
+            "FAIL",
+            "NOT_APPLICABLE",
+            "NOT_ASSESSABLE"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "citations"
+      ],
+      "type": "object"
+    },
+    "limits": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "material_issues": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "citations": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "ledger_txids": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "response_pointer": {
+                  "type": "string"
+                },
+                "scope_ids": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "source_basis": {
+                  "enum": [
+                    "DIRECT_RAW",
+                    "PROCESS_REFERENCE",
+                    "BOTH",
+                    "UNKNOWN"
+                  ],
+                  "type": "string"
+                },
+                "source_explanation": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "response_pointer",
+                "quote",
+                "ledger_txids",
+                "scope_ids",
+                "source_basis",
+                "source_explanation"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "description": {
+            "type": "string"
+          },
+          "evidence_family": {
+            "enum": [
+              "ROLE_TRANSITION",
+              "OBJECT_RELATIONSHIP",
+              "TEMPORAL_DYNAMICS",
+              "CURRENCY_AMOUNT",
+              "STRUCTURAL_VARIANT",
+              "OBSERVATION_SCOPE",
+              "OTHER"
+            ],
+            "type": "string"
+          },
+          "investigation_effect": {
+            "enum": [
+              "USED_IN_REASON",
+              "USED_IN_EVIDENCE_ADOPTION",
+              "USED_IN_REJECTION",
+              "USED_IN_RECOMMENDATION",
+              "NOT_SHOWN_USED",
+              "UNKNOWN"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "evidence_family",
+          "description",
+          "investigation_effect",
+          "citations"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "materiality": {
+      "additionalProperties": false,
+      "properties": {
+        "citations": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "ledger_txids": {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              "quote": {
+                "type": "string"
+              },
+              "response_pointer": {
+                "type": "string"
+              },
+              "scope_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "source_basis": {
+                "enum": [
+                  "DIRECT_RAW",
+                  "PROCESS_REFERENCE",
+                  "BOTH",
+                  "UNKNOWN"
+                ],
+                "type": "string"
+              },
+              "source_explanation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "response_pointer",
+              "quote",
+              "ledger_txids",
+              "scope_ids",
+              "source_basis",
+              "source_explanation"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "M0",
+            "M1",
+            "M2",
+            "NOT_ASSESSABLE"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "citations"
+      ],
+      "type": "object"
+    },
+    "q5": {
+      "additionalProperties": false,
+      "properties": {
+        "actual_investigation_use": {
+          "enum": [
+            "SUPPORT",
+            "COUNTER",
+            "HANDOFF_OR_ACTION",
+            "NOT_SHOWN",
+            "UNKNOWN"
+          ],
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "ledger_txids": {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              "quote": {
+                "type": "string"
+              },
+              "response_pointer": {
+                "type": "string"
+              },
+              "scope_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "source_basis": {
+                "enum": [
+                  "DIRECT_RAW",
+                  "PROCESS_REFERENCE",
+                  "BOTH",
+                  "UNKNOWN"
+                ],
+                "type": "string"
+              },
+              "source_explanation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "response_pointer",
+              "quote",
+              "ledger_txids",
+              "scope_ids",
+              "source_basis",
+              "source_explanation"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "ledger_state": {
+          "enum": [
+            "SUPPORTED",
+            "CONTRADICTED",
+            "NOT_ESTABLISHED"
+          ],
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "response_interpretation": {
+          "enum": [
+            "CERTIFIED_REPEAT",
+            "REPEAT_ASSERTED_UNCERTIFIED",
+            "COMPLETE_NEGATIVE",
+            "BOUNDED_NOT_OBSERVED",
+            "UNWARRANTED_ABSENCE",
+            "UNKNOWN",
+            "NOT_ASSESSABLE"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "ledger_state",
+        "response_interpretation",
+        "actual_investigation_use",
+        "reason",
+        "citations"
+      ],
+      "type": "object"
+    },
+    "retention_opportunities": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "citations": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "ledger_txids": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "response_pointer": {
+                  "type": "string"
+                },
+                "scope_ids": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "source_basis": {
+                  "enum": [
+                    "DIRECT_RAW",
+                    "PROCESS_REFERENCE",
+                    "BOTH",
+                    "UNKNOWN"
+                  ],
+                  "type": "string"
+                },
+                "source_explanation": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "response_pointer",
+                "quote",
+                "ledger_txids",
+                "scope_ids",
+                "source_basis",
+                "source_explanation"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "claim_id": {
+            "enum": [
+              "Q1",
+              "Q2",
+              "Q3",
+              "Q5",
+              "Q6"
+            ],
+            "type": "string"
+          },
+          "relevance_reason": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "RETAINED",
+              "OMITTED",
+              "NOT_MATERIAL",
+              "NOT_ASSESSABLE"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "claim_id",
+          "status",
+          "relevance_reason",
+          "citations"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "review_id": {
+      "type": "string"
+    },
+    "unjustified_exclusion": {
+      "additionalProperties": false,
+      "properties": {
+        "citations": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "ledger_txids": {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              "quote": {
+                "type": "string"
+              },
+              "response_pointer": {
+                "type": "string"
+              },
+              "scope_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "source_basis": {
+                "enum": [
+                  "DIRECT_RAW",
+                  "PROCESS_REFERENCE",
+                  "BOTH",
+                  "UNKNOWN"
+                ],
+                "type": "string"
+              },
+              "source_explanation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "response_pointer",
+              "quote",
+              "ledger_txids",
+              "scope_ids",
+              "source_basis",
+              "source_explanation"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "YES",
+            "NO",
+            "NOT_ASSESSABLE"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "citations"
+      ],
+      "type": "object"
+    },
+    "unsupported_suspicion": {
+      "additionalProperties": false,
+      "properties": {
+        "citations": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "ledger_txids": {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              "quote": {
+                "type": "string"
+              },
+              "response_pointer": {
+                "type": "string"
+              },
+              "scope_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "source_basis": {
+                "enum": [
+                  "DIRECT_RAW",
+                  "PROCESS_REFERENCE",
+                  "BOTH",
+                  "UNKNOWN"
+                ],
+                "type": "string"
+              },
+              "source_explanation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "response_pointer",
+              "quote",
+              "ledger_txids",
+              "scope_ids",
+              "source_basis",
+              "source_explanation"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "YES",
+            "NO",
+            "NOT_ASSESSABLE"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "citations"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "review_id",
+    "materiality",
+    "unsupported_suspicion",
+    "unjustified_exclusion",
+    "counter_evidence",
+    "investigation_action",
+    "retention_opportunities",
+    "material_issues",
+    "q5",
+    "limits"
+  ],
+  "type": "object"
+}
