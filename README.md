@@ -14,10 +14,10 @@ Imagine two accounts that each receive payments from ten senders. The first coll
 
 | Phase | What the code does |
 |---|---|
-| 1. [Data preparation](phase_one/) | Records each transfer once in OCEL 2.0, links it to the sending and receiving accounts, and links accounts to their documented owners. |
-| 2. [Graph construction](phase_two/) | Builds a directed transaction graph and identifies accounts that meet the structural criteria for fan-in or cycle analysis. |
-| 3. [Account prioritization](prioritization/) | Combines graph, context and process features to rank accounts for review. |
-| 4. [Process-aware investigation](investigation/) | Supplies transaction IDs and reconstructed relationships to a language model and evaluates the resulting reports against case records. |
+| 1. [Data preparation](phase1_data_preparation/) | Records each transfer once in OCEL 2.0, links it to the sending and receiving accounts, and links accounts to their documented owners. |
+| 2. [Graph construction](phase2_graph_construction/) | Builds a directed transaction graph and identifies accounts that meet the structural criteria for fan-in or cycle analysis. |
+| 3. [Account prioritization](phase3_account_prioritization/) | Combines graph, context and process features to rank accounts for review. |
+| 4. [Process-aware investigation](phase4_investigation/) | Supplies transaction IDs and reconstructed relationships to a language model and evaluates the resulting reports against case records. |
 
 For the second account in the example, the model can use the time between the last incoming payment and the next outgoing transfer as a ranking feature. An analyst can use the transaction IDs to verify that sequence in the ledger. Timing alone cannot establish that the same funds moved onward.
 
@@ -127,7 +127,7 @@ These results apply to the selected cases. The earlier models used for fan-in ca
 
 | Goal | Start here |
 |---|---|
-| Follow the four phases | [Data preparation](phase_one/) → [Graph construction](phase_two/) → [Prioritization](prioritization/) → [Investigation](investigation/) |
+| Follow the four phases | [Data preparation](phase1_data_preparation/) → [Graph construction](phase2_graph_construction/) → [Prioritization](phase3_account_prioritization/) → [Investigation](phase4_investigation/) |
 | Trace a ranking from inputs to predictions | [Pipeline stages](scripts/stages.py), [configuration](config/) and [feature definitions](docs/features.md) |
 | Inspect what the investigator and evaluator received | [A/B/C protocol](docs/investigation.md), [prompts and schemas](protocol/) |
 | Check the reported results | [Reference data](reference/), [table generator](scripts/tables.py) and [tests](tests/) |

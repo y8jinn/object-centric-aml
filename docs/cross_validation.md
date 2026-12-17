@@ -2,7 +2,7 @@
 
 ## Fan-in groups and targets
 
-For HI-Small, [candidate generation](../phase_two/phase3_candidates.py) enumerates simple directed five-hop cycles only in strongly connected components of 5–12 accounts. The [grouping script](../phase_two/phase3_group_splits.py) links candidate accounts through documented ownership and joint participation in these registered routes, then takes the transitive closure. This search has a limited scope. The cycle ranking task uses its own three-hop eligibility rule.
+For HI-Small, [candidate generation](../phase2_graph_construction/phase3_candidates.py) enumerates simple directed five-hop cycles only in strongly connected components of 5–12 accounts. The [grouping script](../phase2_graph_construction/phase3_group_splits.py) links candidate accounts through documented ownership and joint participation in these registered routes, then takes the transitive closure. This search has a limited scope. The cycle ranking task uses its own three-hop eligibility rule.
 
 The original stratification used a positive label for receipt of a non-self transfer labeled as laundering. The [final fan-in split](../scripts/small.py) keeps those group and fold assignments, excludes four candidates with indeterminate pattern labels and uses the documented fan-in receiver as the positive target for training and evaluation (31 of 60,659 accounts). HI-Medium fan-in groups use documented ownership alone.
 

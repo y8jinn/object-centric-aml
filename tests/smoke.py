@@ -17,7 +17,7 @@ def load(name):
     return runpy.run_path(str(root / name))
 
 
-event = load("phase_one/account_event_ocel.py")
+event = load("phase1_data_preparation/account_event_ocel.py")
 e = event["event_from_record"](
     dict(
         txid=2,
@@ -35,7 +35,7 @@ e = event["event_from_record"](
 )
 assert [r["qualifier"] for r in e["relationships"]] == ["sender", "receiver"]
 assert event["edge_from_event"](e, np.log1p(1))["source"] == "1:a"
-fi = load("prioritization/fanin_context.py")
+fi = load("phase3_account_prioritization/fanin_context.py")
 for key in ["select_050", "select_073"]:
     result = fi[key](np.array([1, 1, 2]), np.array(["a", "b", "c"]), np.ones(3))
     assert result and len(result["senders"]) == 3

@@ -6,10 +6,10 @@ import pandas as pd
 from sklearn.metrics import average_precision_score, roc_auc_score
 from workspace import ROOT, CONFIG
 
-factory = runpy.run_path(str(ROOT / "prioritization/gfp_account_projection_baseline.py"))[
+factory = runpy.run_path(str(ROOT / "phase3_account_prioritization/gfp_account_projection_baseline.py"))[
     "make_gfp_booster"
 ]
-prepare_cycle = runpy.run_path(str(ROOT / "prioritization/evaluate_bc_detection.py"))["features"]
+prepare_cycle = runpy.run_path(str(ROOT / "phase3_account_prioritization/evaluate_bc_detection.py"))["features"]
 
 
 def evaluate(ids, y, scores, k):
