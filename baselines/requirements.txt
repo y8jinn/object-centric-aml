@@ -1,0 +1,12 @@
+# External comparator environments. See docs/reproduction.md for CUDA and pyg_lib.
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+networkx==3.4.2
+pyarrow==21.0.0
+scikit-learn==1.7.2
+tqdm==4.67.1
+PyYAML==6.0.1
+torch==2.7.0
+torch-geometric==2.8.1
+dgl==1.1.3

@@ -85,6 +85,23 @@ We ranked all active accounts together and held the review budget fixed at the t
 
 Adding process features to G + I + C yielded **63 more positives on HI-Small** and **378 more on HI-Medium**, the largest incremental gains on both datasets. On LI-Small, G + I achieved the highest AP, while the full model retrieved the most positives at the review cutoff.
 
+All models identify accounts by normalized bank ID and account number. The composite key distinguishes accounts across banks without adding bank ID as a predictor.
+
+<details>
+<summary>HI-Small external comparisons at K = 19,810</summary>
+
+| Model | AP | AUROC | Precision (%) | Recall (%) | Positives |
+|---|---:|---:|---:|---:|---:|
+| GARG-AML | 0.0716 | 0.7022 | 5.95 | 19.84 | 1,179 |
+| SAGAD | 0.3382 | 0.8873 | 15.32 | 51.05 | 3,034 |
+| GraphSAGE | 0.3703 | 0.9031 | 16.35 | 54.50 | 3,239 |
+| XGBoost (G) | 0.4073 | 0.8993 | 16.22 | 54.06 | 3,213 |
+| XGBoost (G + I + C + P) | 0.4218 | 0.9051 | 16.55 | 55.17 | 3,279 |
+
+GraphSAGE retrieved 26 more positives than GFP. The full model retrieved 40 more than GraphSAGE. See the [external metrics](reference/external_metrics.csv) for all three review budgets and the [reproduction guide](docs/reproduction.md#external-comparators) for the training procedure.
+
+</details>
+
 <details>
 <summary>Overall average precision and sensitivity to shared transactions</summary>
 

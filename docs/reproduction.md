@@ -123,11 +123,22 @@ The release was checked without training. The clean-environment raw test selects
 
 ### External comparators
 
-These historical commands require extra local artifacts. The normal runner writes ranking/<task>/<arm>/oof.parquet. The adapters expect the original outputs/amlworld_overall_conditional_modules_v1 layout. GARG checks OUTPUT_SHA256.json, FROZEN_SPLITS.parquet, OOF_SCORES.parquet and METRICS.csv. GraphSAGE also uses that frozen split and the GARG checkout. SAGAD requires the GraphSAGE graph, node mapping and attributes. The following commands are archival entry points. They have not been validated from a fresh download. Do not substitute a new split. Install the dependencies of the pinned repositories in separate environments, including the Louvain implementation for GARG, PyTorch Geometric and a compatible neighbor sampler for GraphSAGE, and DGL for SAGAD. The core requirements cover the study runner only.
+Use a new HI-Small workspace. Complete the HI-Small `inputs` stage above, including `scripts/small.py split`. No XGBoost fit or earlier predictions are required. The shared adapter reads the OVERALL rows of `08_splits/SPLITS.parquet`, verifies the ordered account, group, label and fold digest, and exports label-free graph inputs. Both endpoints use normalized bank ID and account number. The 5,078,345 transfers include the September 1 history and identify 515,088 accounts. All 396,218 evaluation accounts map to distinct nodes. Bank ID adds no predictor.
 
-In the initialized work directory, install the official repositories separately. The first checkout supplies both the undirected Boost and GraphSAGE implementations. The second supplies SAGAD. Follow upstream requirements for compatible PyTorch, PyG sampling extensions and DGL. The SAGAD run used PyTorch 2.7.0 with CUDA 12.6 and DGL 1.1.3 CPU preprocessing. Separate environments may be needed. The following are adapter entry points after preparing the original overall splits and local score files.
+Use Linux and Python 3.10. Install [the external dependencies](../baselines/requirements.txt) from the repository root in a dedicated environment. Install the CUDA 12.6 build of PyTorch 2.7.0 and a compatible PyG sampling wheel for GraphSAGE. SAGAD used DGL 1.1.3 on CPU for preprocessing and CUDA for training. Separate environments may be used for the two GNNs. The study used H100 GPUs and capped each process at 8% of GPU memory. Smaller GPUs may run out of memory.
 
 ~~~bash
+python -m pip install torch==2.7.0 --index-url https://download.pytorch.org/whl/cu126
+python -m pip install -r baselines/requirements.txt
+python -m pip install --no-index pyg_lib==0.5.0+pt27cu126 -f https://data.pyg.org/whl/torch-2.7.0+cu126.html
+~~~
+
+From the repository root, run these commands in the external environment. Change the workspace path if configured elsewhere. The upstream repositories remain separate checkouts.
+
+~~~bash
+set -eu
+cd "${AML_WORK:-work}"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 DGLBACKEND=pytorch
 g=outputs/amlworld_hi_overall_gargaml_comparison_v1
 s=outputs/amlworld_hi_overall_graphsage_v1
 a=outputs/amlworld_hi_overall_sagad_v1
@@ -135,17 +146,20 @@ git clone https://github.com/B-Deprez/GARG-AML "$g/official_gargaml"
 git -C "$g/official_gargaml" checkout efbcb017f02cf6c9b31020294af314048bb2246a
 git clone https://github.com/Cloudy1225/SAGAD "$a/official_sagad"
 git -C "$a/official_sagad" checkout faddcbca117b475c8468e87a65c8428b616b694b
-for step in prepare features fit evaluate; do python "$g/run_comparison.py" "$step" || break; done
+python outputs/prepare_inputs.py
+for step in prepare features fit evaluate; do python "$g/run_comparison.py" "$step"; done
 python "$s/run_graphsage.py" prepare
-python "$s/run_graphsage.py" train-all
+python "$s/run_graphsage.py" train-all --device cuda
 python "$s/run_graphsage.py" evaluate
 python "$a/prepare.py"
 python "$a/verify_mrq.py"
-for fold in 1 2 3 4 5; do python "$a/run_sagad.py" train --fold "$fold" || break; done
+for fold in 1 2 3 4 5; do python "$a/run_sagad.py" train --fold "$fold"; done
 python "$a/run_sagad.py" evaluate
 ~~~
 
-GARG uses undirected Louvain filtering and gradient boosting. GraphSAGE and SAGAD use the same 14 node attributes. External graph keys can merge identical account suffixes across banks. The common evaluation key remains bank-qualified. Check node mapping, internal validation groups and full coverage. The SAGAD comparison reader now takes preceding scores from GraphSAGE to remove an unrelated comparator. Neural training and replay were not rerun for this release.
+GARG-AML uses undirected Louvain filtering and full Boost. GraphSAGE builds a fresh undirected graph and 14 attributes. SAGAD uses these exact files and verifies its sampler on every node. Both GNNs regenerate the first split of a shuffled ten-fold stratified group split within each outer training set (seed 1997) and use the same validation accounts. A digest check rejects any change in membership. GARG-AML trains on all four outer training folds.
+
+Each adapter writes METRICS.csv for K = 1,000, 3,033 and 19,810. GARG-AML saves ACCOUNT_SCORES_AND_FOLDS.parquet and the GNNs save OOF_SCORES.parquet. Sort by decreasing score and then ascending account key. Compare against [the published aggregates](../reference/external_metrics.csv). Precision and recall in this file are fractions. A fresh fit may vary with GPU kernels and the environment. Package checks do not constitute a new end-to-end training run.
 
 ### Sensitivity and investigation
 
